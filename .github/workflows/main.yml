@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout GitHub repository
+      # Step 1: Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
@@ -22,9 +22,10 @@ jobs:
       - name: Verify Frontend Files
         run: |
           echo "Checking frontend files..."
-          test -f student-management-frontend/index.html
-          test -f student-management-frontend/style.css
-          test -f student-management-frontend/java.js
+          ls -la
+          test -f index.html
+          test -f style.css
+          test -f java.js
           echo "All frontend files found successfully!"
 
       # Step 3: Configure AWS credentials
@@ -33,13 +34,14 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-southeast-2
+          aws-region: ap-south-1
 
-      # Step 4: Verify AWS Identity
+      # Step 4: Verify AWS identity
       - name: Verify AWS Identity
         run: aws sts get-caller-identity
 
-      # Step 5: Deploy frontend to S3
+      # Step 5: Deploy to S3
       - name: Deploy to AWS S3
         run: |
-          aws s3 sync ./student-management-frontend/ s3://aws-frontend-ss/aws-frontend/
+          aws s3 sync ./ s3://aws-frontend-ss/aws-frontend/ --exclude ".git/*" --exclude ".github/*"
+
