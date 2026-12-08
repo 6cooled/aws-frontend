@@ -42,6 +42,5 @@ jobs:
 
       # Step 5: Deploy to S3
       - name: Deploy to AWS S3
-        run: |
-          aws s3 sync ./ s3://aws-frontend-ss/aws-frontend/ --exclude ".git/*" --exclude ".github/*"
+        run: aws s3 sync ./ s3://aws-frontend-ss/aws-frontend/ --exclude ".git/*" --exclude ".github/*"
 
